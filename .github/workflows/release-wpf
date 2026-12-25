@@ -1,0 +1,37 @@
+name: Release WPF
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x' # Allinea al TargetFramework del .csproj
+
+      - name: Restore NuGet packages
+        run: dotnet restore
+
+      - name: Publish WPF
+        run: dotnet publish ./Percorso/TuoProgetto.csproj -c Release -r win-x64 --self-contained true -o ./publish
+
+      - name: Zip release
+        shell: pwsh
+        run: Compress-Archive -Path ./publish/* -DestinationPath ./WpApp-win-x64.zip
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: ./WpApp-win-x64.zip
+          generate_release_notes: true
