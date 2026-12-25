@@ -1,0 +1,21 @@
+## .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+
+## Runtime data & logs
+settings.ini
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+## OS files
+Thumbs.db
+Desktop.ini
+.DS_Store

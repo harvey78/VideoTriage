@@ -1,0 +1,135 @@
+<Window x:Class="VideoTriage.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:VideoTriage.Localization"
+        Title="{Binding [SettingsTitle], Source={x:Static loc:Loc.Instance}}"
+        Icon="pack://application:,,,/Assets/app.ico"
+        Width="560"
+        Height="590"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResizeWithGrip"
+        Background="{StaticResource BgPrimaryBrush}"
+        Foreground="{StaticResource TextPrimaryBrush}">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+            <StackPanel>
+                <!-- Interface Language -->
+                <TextBlock Text="{Binding [SettingsGeneralSection], Source={x:Static loc:Loc.Instance}}"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,8" />
+                <Border Background="{StaticResource BgSecondaryBrush}"
+                        BorderBrush="{StaticResource BorderBrushDark}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="12"
+                        Margin="0,0,0,16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="210" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0"
+                                   VerticalAlignment="Center"
+                                   Text="{Binding [SettingsLanguageLabel], Source={x:Static loc:Loc.Instance}}" />
+                        <ComboBox x:Name="LanguageComboBox"
+                                  Grid.Column="1"
+                                  Height="30"
+                                  DisplayMemberPath="DisplayName"
+                                  SelectedValuePath="Code" />
+                    </Grid>
+                </Border>
+
+                <!-- Euristica & Prestazioni -->
+                <TextBlock Text="{Binding [SettingsHeuristicSection], Source={x:Static loc:Loc.Instance}}"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,8" />
+                <Border Background="{StaticResource BgSecondaryBrush}"
+                        BorderBrush="{StaticResource BorderBrushDark}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="12"
+                        Margin="0,0,0,16">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="120" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"
+                                   Text="{Binding [SettingsHammingLabel], Source={x:Static loc:Loc.Instance}}" />
+                        <TextBox x:Name="SimilarityThresholdBox" Grid.Row="0" Grid.Column="1" Height="28" Margin="8,0,0,8" />
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" VerticalAlignment="Center"
+                                   Text="{Binding [SettingsToleranceLabel], Source={x:Static loc:Loc.Instance}}" />
+                        <TextBox x:Name="DurationToleranceBox" Grid.Row="1" Grid.Column="1" Height="28" Margin="8,0,0,8" />
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" VerticalAlignment="Center"
+                                   Text="{Binding [SettingsWorkersLabel], Source={x:Static loc:Loc.Instance}}" />
+                        <TextBox x:Name="ParallelismBox" Grid.Row="2" Grid.Column="1" Height="28" Margin="8,0,0,0" />
+                    </Grid>
+                </Border>
+
+                <!-- Scorciatoie 1..9 -->
+                <TextBlock Text="{Binding [SettingsShortcutsSection], Source={x:Static loc:Loc.Instance}}"
+                           FontSize="14"
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,8" />
+                <Border Background="{StaticResource BgSecondaryBrush}"
+                        BorderBrush="{StaticResource BorderBrushDark}"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Padding="12">
+                    <StackPanel>
+                        <TextBlock Text="{Binding [SettingsShortcutsHint], Source={x:Static loc:Loc.Instance}}"
+                                   Foreground="{StaticResource TextMutedBrush}"
+                                   FontSize="11.5"
+                                   Margin="0,0,0,10" />
+                        <ItemsControl x:Name="ShortcutsItemsControl">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="85" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{Binding KeyLabel}"
+                                                   VerticalAlignment="Center"
+                                                   FontWeight="SemiBold" />
+                                        <ComboBox Grid.Column="1"
+                                                  ItemsSource="{Binding AvailableFolders}"
+                                                  SelectedItem="{Binding SelectedFolder, Mode=TwoWay}"
+                                                  Height="28" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    Margin="0,14,0,0">
+            <Button Content="{Binding [BtnCancelDialog], Source={x:Static loc:Loc.Instance}}" IsCancel="True" Width="100" Margin="0,0,8,0" />
+            <Button Content="{Binding [BtnSaveSettings], Source={x:Static loc:Loc.Instance}}"
+                    IsDefault="True"
+                    Style="{StaticResource PrimaryButtonStyle}"
+                    Width="150"
+                    Click="OnSaveClicked" />
+        </StackPanel>
+    </Grid>
+</Window>
